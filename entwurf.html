@@ -128,6 +128,22 @@
   details{margin-top:10px;background:#24201b;border-radius:8px;padding:10px 14px}
   summary{cursor:pointer;font-weight:600}
   details p{margin-top:8px;color:#b9b0a1}
+
+  /* Bilder über den Platzhaltern */
+  .logo-img{width:40px;height:40px;object-fit:contain}
+  .hero-img{position:absolute;top:0;left:0;width:100%;height:min(72vh,620px);object-fit:cover}
+  .karte .foto{position:relative;aspect-ratio:4/5;background:#dfe9d9}
+  .karte .foto .ph{position:absolute;inset:0;aspect-ratio:auto}
+  .karte .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .video{aspect-ratio:16/9}
+  .video iframe{width:100%;height:100%;border:0;border-radius:10px;background:#000}
+  .galerie img{flex:0 0 min(78%,340px);aspect-ratio:4/3;object-fit:cover;border-radius:10px;scroll-snap-align:start;min-width:0;cursor:zoom-in}
+  #lightbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center}
+  #lightbox[hidden]{display:none}
+  #lightbox img{max-width:92vw;max-height:86vh;object-fit:contain}
+  #lightbox button{position:absolute;background:rgba(255,255,255,.15);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:1.6rem;cursor:pointer}
+  #lightbox button:hover{background:rgba(255,255,255,.3)}
+  .lb-x{top:14px;right:14px}.lb-p{left:12px;top:50%}.lb-n{right:12px;top:50%}
 </style>
 </head>
 <body>
@@ -135,7 +151,7 @@
 <header>
   <div class="wrap nav">
     <a class="logo" href="#start" aria-label="Die Zipfelfrösche – zur Startseite">
-      <!-- Platzhalter-Logo: wird durch das Zipfelfrosch-Bild ersetzt -->
+      <img class="logo-img" src="bilder/logo.png" alt="" onerror="this.remove()" onload="this.nextElementSibling.style.display='none'">
       <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="40" rx="24" ry="17" fill="#2f6b3a"/><circle cx="20" cy="22" r="9" fill="#2f6b3a"/><circle cx="44" cy="22" r="9" fill="#2f6b3a"/><circle cx="20" cy="22" r="5" fill="#fff"/><circle cx="44" cy="22" r="5" fill="#fff"/><circle cx="21" cy="23" r="2.5" fill="#222"/><circle cx="45" cy="23" r="2.5" fill="#222"/><path d="M20 44 q12 9 24 0" stroke="#fbf6ec" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M40 10 l14 -6 l-4 12 z" fill="#b3362b"/></svg>
       Die Zipfelfrösche
     </a>
@@ -154,9 +170,10 @@
   <!-- START -->
   <section class="hero" id="start">
     <div class="ph">📷 Bandfoto<small>(großes Querformat, mind. 1920 px breit)</small></div>
+    <img class="hero-img" src="bilder/band.jpg" alt="Die Zipfelfrösche" onerror="this.remove()">
     <div class="hero-text"><div class="wrap">
       <h1>Die Zipfelfrösche</h1>
-      <p>Oberkrainer, Schlager &amp; alle Ohrwürmer – live aus Tirol</p>
+      <p id="tagline">Oberkrainer, Schlager &amp; alle Ohrwürmer – live aus Tirol</p>
     </div></div>
   </section>
 
@@ -165,8 +182,8 @@
       <div class="ueber">
         <div>
           <h2>Servus, wir sind die Zipfelfrösche!</h2>
-          <p>[Platzhalter] Vier Musikanten, eine Leidenschaft: Oberkrainer, wie er klingen muss – mit Schwung, Herz und einem Augenzwinkern. Dazu Schlager und alle Ohrwürmer, die man mitsingen kann.</p>
-          <p>[Platzhalter] Ob Zeltfest, Hochzeit, Geburtstag oder Frühschoppen – wir bringen die Stimmung mit und spielen, bis die Tanzfläche voll ist.</p>
+          <p id="intro1">[Platzhalter] Vier Musikanten, eine Leidenschaft: Oberkrainer, wie er klingen muss – mit Schwung, Herz und einem Augenzwinkern. Dazu Schlager und alle Ohrwürmer, die man mitsingen kann.</p>
+          <p id="intro2">[Platzhalter] Ob Zeltfest, Hochzeit, Geburtstag oder Frühschoppen – wir bringen die Stimmung mit und spielen, bis die Tanzfläche voll ist.</p>
         </div>
         <div>
           <h3 style="margin-bottom:12px">Nächste Termine</h3>
@@ -188,7 +205,7 @@
     <div class="wrap">
       <h2>Die Musiker</h2>
       <p class="lead">Das sind wir – vier Frösche, ein Klang.</p>
-      <div class="musiker">
+      <div class="musiker" id="musiker-liste">
         <article class="karte"><div class="ph">📷 Foto<small>Hochformat</small></div><div class="txt"><h3>[Name 1]</h3><div class="instr">[Instrument, z. B. Akkordeon]</div><p>[Ein paar Sätze über die Person.]</p></div></article>
         <article class="karte"><div class="ph">📷 Foto<small>Hochformat</small></div><div class="txt"><h3>[Name 2]</h3><div class="instr">[Instrument, z. B. Gitarre &amp; Gesang]</div><p>[Ein paar Sätze über die Person.]</p></div></article>
         <article class="karte"><div class="ph">📷 Foto<small>Hochformat</small></div><div class="txt"><h3>[Name 3]</h3><div class="instr">[Instrument, z. B. Bariton]</div><p>[Ein paar Sätze über die Person.]</p></div></article>
@@ -202,7 +219,7 @@
     <div class="wrap">
       <h2>Hören &amp; Sehen</h2>
       <p class="lead">Ein paar Kostproben von unseren Auftritten.</p>
-      <div class="videos">
+      <div class="videos" id="video-liste">
         <div class="ph">▶ YouTube-Video 1</div>
         <div class="ph">▶ YouTube-Video 2</div>
         <div class="ph">▶ YouTube-Video 3</div>
@@ -264,6 +281,13 @@
   </section>
 </main>
 
+<div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto vergrößert">
+  <button class="lb-x" aria-label="Schließen">×</button>
+  <button class="lb-p" aria-label="Voriges Foto">‹</button>
+  <img alt="">
+  <button class="lb-n" aria-label="Nächstes Foto">›</button>
+</div>
+
 <footer>
   <div class="wrap">
     <div class="fuss">
@@ -275,6 +299,7 @@
         <a href="#" data-link="youtube" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg></a>
         <a href="#" data-link="facebook" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6c0-.9.6-1 1-1h2.5V1H14c-3.3 0-4 2.4-4 4v3H7.5v4H10v11h4V12h3l.5-4H14z"/></svg></a>
         <a href="#" data-link="instagram" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2z"/></svg></a>
+        <a href="#" data-link="spotify" aria-label="Spotify"><svg viewBox="0 0 24 24"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm4.8 15.1a.8.8 0 0 1-1.1.3c-3-1.8-6.7-2.2-11.1-1.2a.8.8 0 1 1-.4-1.5c4.8-1.1 8.9-.6 12.3 1.4.4.2.5.7.3 1zm1.3-3a1 1 0 0 1-1.3.3c-3.4-2.1-8.6-2.7-12.6-1.5a1 1 0 0 1-.6-1.9c4.600-1.400 10.300-.7 14.200 1.700.5.300.6.900.3 1.400zm.1-3.100C14.100 8 7.400 7.800 3.600 9a1.200 1.200 0 1 1-.7-2.300c4.400-1.300 11.800-1.100 16.400 1.700a1.200 1.200 0 0 1-1.100 2.100z"/></svg></a>
       </div>
     </div>
     <div class="recht">
@@ -288,42 +313,41 @@
 </footer>
 
 <script>
-/* ===== TERMINE – hier einfach neue Zeilen eintragen =====
-   datum: "JJJJ-MM-TT", zeit: "HH:MM", hinweis: optional (z. B. "Eintritt frei", "ausverkauft")
-   Vergangene Termine werden automatisch ausgeblendet. */
-const TERMINE = [
-  { datum: "2027-01-16", zeit: "20:00", titel: "[Beispiel] Faschingsball",       ort: "[Gasthof], [Ort]",     hinweis: "Eintritt frei" },
-  { datum: "2027-03-07", zeit: "10:30", titel: "[Beispiel] Frühschoppen",        ort: "[Musikpavillon], [Ort]" },
-  { datum: "2027-05-22", zeit: "19:00", titel: "[Beispiel] Zeltfest",            ort: "[Festzelt], [Ort]",    hinweis: "ausverkauft" },
-  { datum: "2027-07-10", zeit: "18:00", titel: "[Beispiel] Dorffest",            ort: "[Dorfplatz], [Ort]" },
-];
-
-/* ===== LINKS – sobald die Kanäle existieren, hier eintragen ===== */
-const LINKS = {
-  youtube:   "",   // z. B. "https://www.youtube.com/@zipfelfroesche"
-  facebook:  "",
-  instagram: "",
-};
-
 const MONATE = ["Jän","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
 const TAGE = ["So","Mo","Di","Mi","Do","Fr","Sa"];
 
 function esc(s){ return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 
+/* ---- Hilfsfunktionen zum Einlesen der Listen im Ordner "daten" ---- */
+async function lade(pfad){
+  try { const r = await fetch(pfad, { cache: "no-cache" }); return r.ok ? await r.text() : ""; }
+  catch { return ""; }
+}
+function zeilen(text){ return text.split(/\r?\n/).map(z => z.trim()).filter(z => z && !z.startsWith("#")); }
+function werte(text){            /* "schlüssel: wert" pro Zeile */
+  const o = {};
+  zeilen(text).forEach(z => { const i = z.indexOf(":"); if (i > 0) o[z.slice(0,i).trim().toLowerCase()] = z.slice(i+1).trim(); });
+  return o;
+}
+
+/* ---- Termine ---- */
 function terminHTML(t){
   const [j,m,d] = t.datum.split("-").map(Number);
   const dt = new Date(j, m-1, d);
   const rot = /ausverkauft|abgesagt/i.test(t.hinweis || "");
+  const zeit = t.zeit ? esc(t.zeit) + " Uhr" : "";
+  const trenn = t.zeit && t.ort ? " · " : "";
   return `<li class="termin">
     <div class="datum"><div class="tag">${d}</div><div class="mon">${MONATE[m-1]} ${j}</div></div>
-    <div><h3>${esc(t.titel)}</h3><div class="ort">${TAGE[dt.getDay()]}, ${esc(t.zeit)} Uhr · ${esc(t.ort)}</div></div>
+    <div><h3>${esc(t.titel)}</h3><div class="ort">${TAGE[dt.getDay()]}, ${zeit}${trenn}${esc(t.ort)}</div></div>
     ${t.hinweis ? `<span class="badge${rot ? " rot" : ""}">${esc(t.hinweis)}</span>` : ""}
   </li>`;
 }
-
-function zeigeTermine(){
+function zeigeTermine(text){
   const heute = new Date(); heute.setHours(0,0,0,0);
-  const kommend = TERMINE
+  const kommend = zeilen(text)
+    .map(z => { const [datum, zeit, titel, ort, hinweis] = z.split("|").map(s => s.trim()); return { datum, zeit, titel, ort, hinweis }; })
+    .filter(t => /^\d{4}-\d{2}-\d{2}$/.test(t.datum || "") && t.titel)
     .filter(t => { const [j,m,d] = t.datum.split("-").map(Number); return new Date(j,m-1,d) >= heute; })
     .sort((a,b) => a.datum.localeCompare(b.datum));
   const leer = '<li class="leer">Derzeit keine öffentlichen Termine – schaut bald wieder vorbei!</li>';
@@ -331,14 +355,74 @@ function zeigeTermine(){
   document.getElementById("termine-kurz").innerHTML  = kommend.length ? kommend.slice(0,3).map(terminHTML).join("") : leer;
 }
 
-function setzeLinks(){
+/* ---- Musiker ---- */
+function zeigeMusiker(text){
+  const personen = text.split(/^\s*---\s*$/m).map(werte).filter(p => p.name);
+  if (!personen.length) return;
+  document.getElementById("musiker-liste").innerHTML = personen.map(p => `<article class="karte">
+    <div class="foto"><div class="ph">📷 Foto</div>${p.foto ? `<img src="bilder/musiker/${encodeURI(p.foto)}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">` : ""}</div>
+    <div class="txt"><h3>${esc(p.name)}</h3><div class="instr">${esc(p.instrument)}</div><p>${esc(p.text)}</p></div>
+  </article>`).join("");
+}
+
+/* ---- Videos (YouTube) ---- */
+function ytId(u){
+  const m = u.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+function zeigeVideos(text){
+  const ids = zeilen(text).map(ytId).filter(Boolean);
+  if (!ids.length) return;
+  document.getElementById("video-liste").innerHTML = ids.map(id =>
+    `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="Video der Zipfelfrösche" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`
+  ).join("");
+}
+
+/* ---- Fotogalerie mit Großansicht ---- */
+let galerieBilder = [], lbIndex = 0;
+function zeigeGalerie(text){
+  let liste = [];
+  try { liste = JSON.parse(text || "[]"); } catch {}
+  if (!Array.isArray(liste) || !liste.length) return;
+  galerieBilder = liste;
+  document.getElementById("galerie").innerHTML = liste.map((f,i) =>
+    `<img src="bilder/galerie/${encodeURI(f)}" alt="Foto ${i+1}" loading="lazy" data-i="${i}">`).join("");
+}
+function lbZeige(i){
+  if (!galerieBilder.length) return;
+  lbIndex = (i + galerieBilder.length) % galerieBilder.length;
+  const lb = document.getElementById("lightbox");
+  lb.querySelector("img").src = "bilder/galerie/" + encodeURI(galerieBilder[lbIndex]);
+  lb.hidden = false;
+}
+function lbZu(){ document.getElementById("lightbox").hidden = true; }
+document.getElementById("galerie").addEventListener("click", e => {
+  const img = e.target.closest("img[data-i]");
+  if (img) lbZeige(Number(img.dataset.i));
+});
+document.querySelector("#lightbox .lb-x").addEventListener("click", lbZu);
+document.querySelector("#lightbox .lb-p").addEventListener("click", () => lbZeige(lbIndex - 1));
+document.querySelector("#lightbox .lb-n").addEventListener("click", () => lbZeige(lbIndex + 1));
+document.getElementById("lightbox").addEventListener("click", e => { if (e.target.id === "lightbox") lbZu(); });
+document.addEventListener("keydown", e => {
+  if (document.getElementById("lightbox").hidden) return;
+  if (e.key === "Escape") lbZu();
+  if (e.key === "ArrowRight") lbZeige(lbIndex + 1);
+  if (e.key === "ArrowLeft") lbZeige(lbIndex - 1);
+});
+
+/* ---- Texte und Links aus einstellungen.txt ---- */
+function zeigeEinstellungen(text){
+  const e = werte(text);
+  ["tagline","intro1","intro2"].forEach(k => { if (e[k]) document.getElementById(k).textContent = e[k]; });
   document.querySelectorAll("[data-link]").forEach(a => {
-    const url = LINKS[a.dataset.link];
-    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
-    else { a.addEventListener("click", e => e.preventDefault()); a.title = "Link folgt"; }
+    const url = e[a.dataset.link];
+    if (url && /^https?:\/\//i.test(url)) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+    else a.style.display = "none";
   });
 }
 
+/* ---- Menü, Galerie-Pfeile ---- */
 function toggleMenu(btn){
   const m = document.getElementById("menu");
   const offen = m.classList.toggle("offen");
@@ -347,7 +431,6 @@ function toggleMenu(btn){
 document.querySelectorAll(".menu a").forEach(a => a.addEventListener("click", () => {
   document.getElementById("menu").classList.remove("offen");
 }));
-
 function galerie(richtung){
   const g = document.getElementById("galerie");
   g.scrollBy({ left: richtung * g.clientWidth * 0.8, behavior: "smooth" });
@@ -357,8 +440,7 @@ document.getElementById("galerie").addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") galerie(-1);
 });
 
-/* Anfrage: Auf der echten Website geht die Anfrage über Web3Forms per Mail raus.
-   In der Vorschau wird nichts gesendet. */
+/* ---- Anfrage-Formular (Web3Forms) ---- */
 document.getElementById("anfrage-form").addEventListener("submit", async e => {
   e.preventDefault();
   const form = e.target, meldung = document.getElementById("meldung");
@@ -369,8 +451,7 @@ document.getElementById("anfrage-form").addEventListener("submit", async e => {
     return;
   }
   try {
-    const r = await fetch(form.action, { method: "POST", headers: { "Accept": "application/json" },
-      body: new FormData(form) });
+    const r = await fetch(form.action, { method: "POST", headers: { "Accept": "application/json" }, body: new FormData(form) });
     const antwort = await r.json();
     if (!r.ok || !antwort.success) throw new Error();
     form.reset();
@@ -381,8 +462,15 @@ document.getElementById("anfrage-form").addEventListener("submit", async e => {
 });
 
 document.getElementById("jahr").textContent = new Date().getFullYear();
-zeigeTermine();
-setzeLinks();
+
+/* ---- Alles laden ---- */
+(async () => {
+  const [t, m, v, g, e] = await Promise.all([
+    lade("daten/termine.txt"), lade("daten/musiker.txt"), lade("daten/videos.txt"),
+    lade("daten/galerie.json"), lade("daten/einstellungen.txt")
+  ]);
+  zeigeTermine(t); zeigeMusiker(m); zeigeVideos(v); zeigeGalerie(g); zeigeEinstellungen(e);
+})();
 </script>
 </body>
 </html>

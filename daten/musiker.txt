@@ -1,0 +1,22 @@
+# MUSIKER – ein Block pro Person, Blöcke werden mit --- getrennt.
+# foto: Dateiname des Fotos im Ordner bilder/musiker (z. B. hans.jpg)
+# text: eine Zeile (kein Zeilenumbruch)
+name: [Name 1]
+instrument: [Instrument, z. B. Akkordeon]
+foto:
+text: [Ein paar Sätze über die Person.]
+---
+name: [Name 2]
+instrument: [Instrument, z. B. Gitarre & Gesang]
+foto:
+text: [Ein paar Sätze über die Person.]
+---
+name: [Name 3]
+instrument: [Instrument, z. B. Bariton]
+foto:
+text: [Ein paar Sätze über die Person.]
+---
+name: [Name 4]
+instrument: [Instrument, z. B. Klarinette]
+foto:
+text: [Ein paar Sätze über die Person.]

@@ -1,0 +1,4 @@
+# VIDEOS – pro Zeile ein YouTube-Link (Adresse aus dem Browser oder "Teilen" kopieren).
+# Das neueste Video zuerst. Solange hier nichts steht, zeigt die Seite Platzhalter.
+# Beispiel:
+# https://www.youtube.com/watch?v=XXXXXXXXXXX

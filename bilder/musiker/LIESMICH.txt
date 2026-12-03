@@ -1,0 +1,2 @@
+Hier die Portraetfotos der Musiker hineinlegen (Hochformat, z. B. hans.jpg).
+Der Dateiname kommt in daten/musiker.txt bei "foto:".

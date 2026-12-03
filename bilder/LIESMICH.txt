@@ -1,0 +1,3 @@
+Weitere Bilder im Ordner bilder:
+  band.jpg  = grosses Bandfoto auf der Startseite (Querformat, ca. 1920 px breit)
+  logo.png  = Zipfelfrosch (PNG mit transparentem Hintergrund)

@@ -1,0 +1,11 @@
+# EINSTELLUNGEN – Texte und Links. Format:  schlüssel: wert  (alles in einer Zeile)
+# Links, die leer bleiben, werden auf der Website nicht angezeigt.
+
+tagline: Oberkrainer, Schlager & alle Ohrwürmer – live aus Tirol
+intro1: [Platzhalter] Vier Musikanten, eine Leidenschaft: Oberkrainer, wie er klingen muss – mit Schwung, Herz und einem Augenzwinkern. Dazu Schlager und alle Ohrwürmer, die man mitsingen kann.
+intro2: [Platzhalter] Ob Zeltfest, Hochzeit, Geburtstag oder Frühschoppen – wir bringen die Stimmung mit und spielen, bis die Tanzfläche voll ist.
+
+youtube:
+facebook:
+instagram:
+spotify:

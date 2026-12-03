@@ -1,0 +1,4 @@
+# Netlify-Einstellungen: Vor jeder Veröffentlichung wird die Fotoliste für die Galerie erstellt.
+[build]
+  command = "node tools/bilderliste.js"
+  publish = "."

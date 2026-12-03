@@ -1,0 +1,3 @@
+Hier die Fotos fuer die Galerie hineinlegen (jpg, png oder webp).
+Sie erscheinen automatisch in der Galerie, sortiert nach Dateiname.
+Tipp: Bilder vorher auf ca. 1600 Pixel Breite verkleinern.
