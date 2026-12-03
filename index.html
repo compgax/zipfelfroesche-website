@@ -236,9 +236,11 @@
     <div class="wrap">
       <h2>Anfrage</h2>
       <p class="lead">Ihr wollt die Zipfelfrösche für eure Feier? Schreibt uns – wir melden uns so schnell wie möglich.</p>
-      <form name="anfrage" method="POST" data-netlify="true" netlify-honeypot="bot-feld" id="anfrage-form">
-        <input type="hidden" name="form-name" value="anfrage">
-        <p hidden><label>Nicht ausfüllen: <input name="bot-feld"></label></p>
+      <form id="anfrage-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="4ef1ad5f-3a82-4471-a44e-d79a52dc4141">
+        <input type="hidden" name="subject" value="Neue Anfrage über zipfelfroesche.at">
+        <input type="hidden" name="from_name" value="Website Die Zipfelfrösche">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
         <label>Name *<input name="name" required autocomplete="name"></label>
         <label>E-Mail *<input type="email" name="email" required autocomplete="email"></label>
         <label>Telefon<input type="tel" name="telefon" autocomplete="tel"></label>
@@ -278,7 +280,7 @@
       <details id="impressum"><summary>Impressum</summary>
         <p>[Platzhalter – Offenlegung gemäß § 25 Mediengesetz: Name bzw. Verein, Anschrift, E-Mail, ggf. ZVR-Zahl. Die genauen Angaben ergänzen wir gemeinsam.]</p></details>
       <details id="datenschutz"><summary>Datenschutz</summary>
-        <p>[Platzhalter – Datenschutzerklärung: welche Daten das Anfrageformular erhebt, wozu, wie lange sie gespeichert werden, Hosting bei Netlify, eingebettete YouTube-Videos, Kontakt für Auskunft/Löschung.]</p></details>
+        <p>[Platzhalter – Datenschutzerklärung: welche Daten das Anfrageformular erhebt, wozu, wie lange sie gespeichert werden, Hosting bei Netlify, Formularversand über Web3Forms, eingebettete YouTube-Videos, Kontakt für Auskunft/Löschung.]</p></details>
       <p style="margin-top:18px;opacity:.6">© <span id="jahr"></span> Die Zipfelfrösche</p>
     </div>
   </div>
@@ -354,7 +356,7 @@ document.getElementById("galerie").addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") galerie(-1);
 });
 
-/* Anfrage: Auf Netlify wird das Formular echt verschickt.
+/* Anfrage: Auf der echten Website geht die Anfrage über Web3Forms per Mail raus.
    In der Vorschau wird nichts gesendet. */
 document.getElementById("anfrage-form").addEventListener("submit", async e => {
   e.preventDefault();
@@ -366,9 +368,10 @@ document.getElementById("anfrage-form").addEventListener("submit", async e => {
     return;
   }
   try {
-    const r = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(new FormData(form)).toString() });
-    if (!r.ok) throw new Error();
+    const r = await fetch(form.action, { method: "POST", headers: { "Accept": "application/json" },
+      body: new FormData(form) });
+    const antwort = await r.json();
+    if (!r.ok || !antwort.success) throw new Error();
     form.reset();
     meldung.textContent = "Danke für eure Anfrage! Wir melden uns so schnell wie möglich.";
   } catch {
