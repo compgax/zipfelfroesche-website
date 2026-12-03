@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Zipfelfrösche – Oberkrainer, Schlager &amp; Ohrwürmer</title>
+<meta name="description" content="Die Zipfelfrösche – Oberkrainer, Schlager und Ohrwürmer aus Tirol. Termine, Musiker, Videos und Anfrage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gruen:#2f6b3a; --gruen-dunkel:#1f4a28; --gruen-hell:#e4efdf;
+    --rot:#b3362b; --creme:#fbf6ec; --papier:#fffdf8; --text:#2a2621; --grau:#6b645a;
+    --rand:#e6dccb; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{font-family:"Source Sans 3",system-ui,sans-serif;background:var(--creme);color:var(--text);line-height:1.6;font-size:17px}
+  h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.15;color:var(--gruen-dunkel)}
+  h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:.4em}
+  a{color:var(--gruen)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  section{padding:72px 0}
+  .lead{color:var(--grau);max-width:640px;margin-bottom:32px}
+
+  /* Kopfzeile */
+  header{position:sticky;top:0;z-index:50;background:rgba(251,246,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--rand)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Alegreya,serif;font-weight:800;font-size:1.25rem;color:var(--gruen-dunkel)}
+  .logo svg{width:40px;height:40px}
+  .menu{display:flex;gap:4px;list-style:none}
+  .menu a{display:block;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--text);font-weight:600}
+  .menu a:hover{background:var(--gruen-hell);color:var(--gruen-dunkel)}
+  .menu .cta{background:var(--rot);color:#fff}
+  .menu .cta:hover{background:#962a20;color:#fff}
+  .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+  .burger span{display:block;width:24px;height:3px;background:var(--gruen-dunkel);margin:5px auto;border-radius:2px}
+  @media (max-width:780px){
+    .burger{display:block}
+    .menu{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--papier);border-bottom:1px solid var(--rand);padding:10px 20px 18px}
+    .menu.offen{display:flex}
+    .menu a{padding:12px}
+  }
+
+  /* Platzhalter für Fotos */
+  .ph{background:repeating-linear-gradient(45deg,#dfe9d9 0 14px,#d4e2cd 14px 28px);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gruen-dunkel);font-weight:600;text-align:center;gap:6px}
+  .ph small{font-weight:400;opacity:.75}
+
+  /* Start / Hero */
+  .hero{position:relative;padding:0}
+  .hero .ph{height:min(72vh,620px)}
+  .hero-text{position:absolute;inset:auto 0 0 0;padding:90px 20px 40px;background:linear-gradient(transparent,rgba(20,40,24,.85));color:#fff}
+  .hero-text h1{color:#fff;font-size:clamp(2.4rem,7vw,4.5rem)}
+  .hero-text p{font-size:1.2rem;opacity:.95}
+  .ueber{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start}
+  .ueber p+p{margin-top:1em}
+  @media (max-width:780px){.ueber{grid-template-columns:1fr}}
+
+  .kacheln{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+  .kachel{position:relative;border-radius:var(--radius);overflow:hidden;text-decoration:none;color:#fff;min-height:170px;display:flex;align-items:flex-end;padding:20px;background:var(--gruen)}
+  .kachel:nth-child(2){background:var(--rot)}
+  .kachel:nth-child(3){background:var(--gruen-dunkel)}
+  .kachel b{font-family:Alegreya,serif;font-size:1.6rem;display:block}
+  .kachel:hover{transform:translateY(-3px);transition:.2s}
+  @media (max-width:780px){.kacheln{grid-template-columns:1fr}.kachel{min-height:110px}}
+
+  /* Termine */
+  .termine{list-style:none;display:grid;gap:12px}
+  .termin{display:grid;grid-template-columns:88px 1fr auto;gap:18px;align-items:center;background:var(--papier);border:1px solid var(--rand);border-radius:var(--radius);padding:14px 18px}
+  .datum{text-align:center;background:var(--gruen);color:#fff;border-radius:10px;padding:8px 4px;line-height:1.1}
+  .datum .tag{font-size:1.9rem;font-weight:700;font-family:Alegreya,serif}
+  .datum .mon{text-transform:uppercase;font-size:.8rem;letter-spacing:.05em}
+  .termin h3{font-size:1.2rem}
+  .termin .ort{color:var(--grau)}
+  .badge{font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--gruen-hell);color:var(--gruen-dunkel);white-space:nowrap}
+  .badge.rot{background:#f6dcd8;color:var(--rot)}
+  .leer{color:var(--grau);font-style:italic}
+  @media (max-width:560px){.termin{grid-template-columns:70px 1fr}.termin .badge{grid-column:2;justify-self:start}}
+
+  /* Musiker */
+  .musiker{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .karte{background:var(--papier);border:1px solid var(--rand);border-radius:var(--radius);overflow:hidden}
+  .karte .ph{aspect-ratio:4/5}
+  .karte div.txt{padding:16px}
+  .karte h3{font-size:1.3rem}
+  .karte .instr{color:var(--rot);font-weight:700;font-size:.95rem;margin-bottom:6px}
+  .karte p{color:var(--grau);font-size:.95rem}
+  @media (max-width:900px){.musiker{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:480px){.musiker{grid-template-columns:1fr}}
+
+  /* Medien */
+  .videos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+  .videos .ph{aspect-ratio:16/9;border-radius:10px}
+  @media (max-width:780px){.videos{grid-template-columns:1fr}}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--rot);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:99px;border:0;font-size:1rem;cursor:pointer;font-family:inherit}
+  .btn:hover{background:#962a20}
+  .btn svg{width:22px;height:22px;fill:currentColor}
+  .galerie-kopf{display:flex;justify-content:space-between;align-items:end;margin:56px 0 16px;gap:12px}
+  .galerie-kopf h3{font-size:1.6rem}
+  .pfeile button{width:42px;height:42px;border-radius:50%;border:1px solid var(--rand);background:var(--papier);font-size:1.2rem;cursor:pointer;color:var(--gruen-dunkel)}
+  .galerie{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+  .galerie .ph{flex:0 0 min(78%,340px);aspect-ratio:4/3;border-radius:10px;scroll-snap-align:start;min-width:0}
+
+  /* Anfrage */
+  .anfrage{background:var(--gruen-dunkel);color:#fff}
+  .anfrage h2{color:#fff}
+  .anfrage .lead{color:#d6e4d2}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--papier);color:var(--text);padding:28px;border-radius:var(--radius)}
+  label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.95rem}
+  input,select,textarea{font:inherit;font-weight:400;padding:11px 12px;border:1px solid var(--rand);border-radius:8px;background:#fff}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--gruen);border-color:var(--gruen)}
+  .voll{grid-column:1/-1}
+  .hinweis{font-size:.85rem;color:var(--grau);font-weight:400}
+  .meldung{grid-column:1/-1;padding:12px 14px;border-radius:8px;background:var(--gruen-hell);color:var(--gruen-dunkel);display:none}
+  @media (max-width:640px){form{grid-template-columns:1fr;padding:20px}}
+
+  /* Fußzeile */
+  footer{background:#1a1713;color:#d8d0c2;padding:48px 0 28px}
+  .fuss{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+  .social{display:flex;gap:10px}
+  .social a{width:44px;height:44px;border-radius:50%;background:#2f2a24;display:flex;align-items:center;justify-content:center;color:#fff}
+  .social a:hover{background:var(--gruen)}
+  .social svg{width:22px;height:22px;fill:currentColor}
+  footer a{color:#d8d0c2}
+  .recht{margin-top:28px;font-size:.9rem}
+  details{margin-top:10px;background:#24201b;border-radius:8px;padding:10px 14px}
+  summary{cursor:pointer;font-weight:600}
+  details p{margin-top:8px;color:#b9b0a1}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#start" aria-label="Die Zipfelfrösche – zur Startseite">
+      <!-- Platzhalter-Logo: wird durch das Zipfelfrosch-Bild ersetzt -->
+      <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="40" rx="24" ry="17" fill="#2f6b3a"/><circle cx="20" cy="22" r="9" fill="#2f6b3a"/><circle cx="44" cy="22" r="9" fill="#2f6b3a"/><circle cx="20" cy="22" r="5" fill="#fff"/><circle cx="44" cy="22" r="5" fill="#fff"/><circle cx="21" cy="23" r="2.5" fill="#222"/><circle cx="45" cy="23" r="2.5" fill="#222"/><path d="M20 44 q12 9 24 0" stroke="#fbf6ec" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M40 10 l14 -6 l-4 12 z" fill="#b3362b"/></svg>
+      Die Zipfelfrösche
+    </a>
+    <button class="burger" aria-label="Menü öffnen" aria-expanded="false" onclick="toggleMenu(this)"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#start">Start</a></li>
+      <li><a href="#musiker">Musiker</a></li>
+      <li><a href="#medien">Medien</a></li>
+      <li><a href="#termine">Termine</a></li>
+      <li><a href="#anfrage" class="cta">Anfrage</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- START -->
+  <section class="hero" id="start">
+    <div class="ph">📷 Bandfoto<small>(großes Querformat, mind. 1920 px breit)</small></div>
+    <div class="hero-text"><div class="wrap">
+      <h1>Die Zipfelfrösche</h1>
+      <p>Oberkrainer, Schlager &amp; alle Ohrwürmer – live aus Tirol</p>
+    </div></div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="ueber">
+        <div>
+          <h2>Servus, wir sind die Zipfelfrösche!</h2>
+          <p>[Platzhalter] Vier Musikanten, eine Leidenschaft: Oberkrainer, wie er klingen muss – mit Schwung, Herz und einem Augenzwinkern. Dazu Schlager und alle Ohrwürmer, die man mitsingen kann.</p>
+          <p>[Platzhalter] Ob Zeltfest, Hochzeit, Geburtstag oder Frühschoppen – wir bringen die Stimmung mit und spielen, bis die Tanzfläche voll ist.</p>
+        </div>
+        <div>
+          <h3 style="margin-bottom:12px">Nächste Termine</h3>
+          <ul class="termine" id="termine-kurz"></ul>
+          <p style="margin-top:12px"><a href="#termine">Alle Termine →</a></p>
+        </div>
+      </div>
+
+      <div class="kacheln">
+        <a class="kachel" href="#medien"><span><b>Hören &amp; Sehen</b>Videos und Fotos</span></a>
+        <a class="kachel" href="#termine"><span><b>Live erleben</b>Wo wir als Nächstes spielen</span></a>
+        <a class="kachel" href="#anfrage"><span><b>Buchen</b>Für eure Feier anfragen</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MUSIKER -->
+  <section id="musiker" style="background:var(--papier)">
+    <div class="wrap">
+      <h2>Die Musiker</h2>
+      <p class="lead">Das sind wir – vier Frösche, ein Klang.</p>
+      <div class="musiker">
+        <article class="karte"><div class="ph">📷 Foto<small>Hochformat</small></div><div class="txt"><h3>[Name 1]</h3><div class="instr">[Instrument, z. B. Akkordeon]</div><p>[Ein paar Sätze über die Person.]</p></div></article>
+        <article class="karte"><div class="ph">📷 Foto<small>Hochformat</small></div><div class="txt"><h3>[Name 2]</h3><div class="instr">[Instrument, z. B. Gitarre &amp; Gesang]</div><p>[Ein paar Sätze über die Person.]</p></div></article>
+        <article class="karte"><div class="ph">📷 Foto<small>Hochformat</small></div><div class="txt"><h3>[Name 3]</h3><div class="instr">[Instrument, z. B. Bariton]</div><p>[Ein paar Sätze über die Person.]</p></div></article>
+        <article class="karte"><div class="ph">📷 Foto<small>Hochformat</small></div><div class="txt"><h3>[Name 4]</h3><div class="instr">[Instrument, z. B. Klarinette]</div><p>[Ein paar Sätze über die Person.]</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEDIEN -->
+  <section id="medien">
+    <div class="wrap">
+      <h2>Hören &amp; Sehen</h2>
+      <p class="lead">Ein paar Kostproben von unseren Auftritten.</p>
+      <div class="videos">
+        <div class="ph">▶ YouTube-Video 1</div>
+        <div class="ph">▶ YouTube-Video 2</div>
+        <div class="ph">▶ YouTube-Video 3</div>
+      </div>
+      <a class="btn" href="#" data-link="youtube">
+        <svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>
+        Mehr auf unserem YouTube-Kanal
+      </a>
+
+      <div class="galerie-kopf">
+        <h3>Fotos</h3>
+        <div class="pfeile"><button aria-label="Zurück" onclick="galerie(-1)">‹</button> <button aria-label="Weiter" onclick="galerie(1)">›</button></div>
+      </div>
+      <div class="galerie" id="galerie" tabindex="0">
+        <div class="ph">📷 Foto 1</div><div class="ph">📷 Foto 2</div><div class="ph">📷 Foto 3</div>
+        <div class="ph">📷 Foto 4</div><div class="ph">📷 Foto 5</div><div class="ph">📷 Foto 6</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TERMINE -->
+  <section id="termine" style="background:var(--papier)">
+    <div class="wrap">
+      <h2>Termine</h2>
+      <p class="lead">Kommt vorbei, tanzt mit und sagt Servus!</p>
+      <ul class="termine" id="termine-liste"></ul>
+    </div>
+  </section>
+
+  <!-- ANFRAGE -->
+  <section id="anfrage" class="anfrage">
+    <div class="wrap">
+      <h2>Anfrage</h2>
+      <p class="lead">Ihr wollt die Zipfelfrösche für eure Feier? Schreibt uns – wir melden uns so schnell wie möglich.</p>
+      <form id="anfrage-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="4ef1ad5f-3a82-4471-a44e-d79a52dc4141">
+        <input type="hidden" name="subject" value="Neue Anfrage über zipfelfroesche.at">
+        <input type="hidden" name="from_name" value="Website Die Zipfelfrösche">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+        <label>Name *<input name="name" required autocomplete="name"></label>
+        <label>E-Mail *<input type="email" name="email" required autocomplete="email"></label>
+        <label>Telefon<input type="tel" name="telefon" autocomplete="tel"></label>
+        <label>Datum der Veranstaltung<input type="date" name="datum"></label>
+        <label>Ort<input name="ort" placeholder="z. B. Hall in Tirol"></label>
+        <label>Art der Feier
+          <select name="art">
+            <option>Bitte wählen</option><option>Hochzeit</option><option>Zeltfest / Dorffest</option>
+            <option>Geburtstag</option><option>Firmenfeier</option><option>Frühschoppen</option><option>Sonstiges</option>
+          </select>
+        </label>
+        <label class="voll">Nachricht<textarea name="nachricht" rows="5" placeholder="Erzählt uns kurz von eurer Feier: Gäste, Dauer, Wünsche …"></textarea></label>
+        <label class="voll" style="flex-direction:row;align-items:flex-start;gap:10px;font-weight:400">
+          <input type="checkbox" required style="margin-top:5px"> <span class="hinweis">Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden (siehe Datenschutz). *</span>
+        </label>
+        <div class="voll"><button class="btn" type="submit">Anfrage senden</button></div>
+        <div class="meldung" id="meldung" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fuss">
+      <div>
+        <strong style="font-family:Alegreya,serif;font-size:1.3rem;color:#fff">Die Zipfelfrösche</strong><br>
+        <span>info@zipfelfroesche.at</span>
+      </div>
+      <div class="social">
+        <a href="#" data-link="youtube" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg></a>
+        <a href="#" data-link="facebook" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6c0-.9.6-1 1-1h2.5V1H14c-3.3 0-4 2.4-4 4v3H7.5v4H10v11h4V12h3l.5-4H14z"/></svg></a>
+        <a href="#" data-link="instagram" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2z"/></svg></a>
+      </div>
+    </div>
+    <div class="recht">
+      <details id="impressum"><summary>Impressum</summary>
+        <p>[Platzhalter – Offenlegung gemäß § 25 Mediengesetz: Name bzw. Verein, Anschrift, E-Mail, ggf. ZVR-Zahl. Die genauen Angaben ergänzen wir gemeinsam.]</p></details>
+      <details id="datenschutz"><summary>Datenschutz</summary>
+        <p>[Platzhalter – Datenschutzerklärung: welche Daten das Anfrageformular erhebt, wozu, wie lange sie gespeichert werden, Hosting bei Netlify, Formularversand über Web3Forms, eingebettete YouTube-Videos, Kontakt für Auskunft/Löschung.]</p></details>
+      <p style="margin-top:18px;opacity:.6">© <span id="jahr"></span> Die Zipfelfrösche</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== TERMINE – hier einfach neue Zeilen eintragen =====
+   datum: "JJJJ-MM-TT", zeit: "HH:MM", hinweis: optional (z. B. "Eintritt frei", "ausverkauft")
+   Vergangene Termine werden automatisch ausgeblendet. */
+const TERMINE = [
+  { datum: "2027-01-16", zeit: "20:00", titel: "[Beispiel] Faschingsball",       ort: "[Gasthof], [Ort]",     hinweis: "Eintritt frei" },
+  { datum: "2027-03-07", zeit: "10:30", titel: "[Beispiel] Frühschoppen",        ort: "[Musikpavillon], [Ort]" },
+  { datum: "2027-05-22", zeit: "19:00", titel: "[Beispiel] Zeltfest",            ort: "[Festzelt], [Ort]",    hinweis: "ausverkauft" },
+  { datum: "2027-07-10", zeit: "18:00", titel: "[Beispiel] Dorffest",            ort: "[Dorfplatz], [Ort]" },
+];
+
+/* ===== LINKS – sobald die Kanäle existieren, hier eintragen ===== */
+const LINKS = {
+  youtube:   "",   // z. B. "https://www.youtube.com/@zipfelfroesche"
+  facebook:  "",
+  instagram: "",
+};
+
+const MONATE = ["Jän","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
+const TAGE = ["So","Mo","Di","Mi","Do","Fr","Sa"];
+
+function esc(s){ return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function terminHTML(t){
+  const [j,m,d] = t.datum.split("-").map(Number);
+  const dt = new Date(j, m-1, d);
+  const rot = /ausverkauft|abgesagt/i.test(t.hinweis || "");
+  return `<li class="termin">
+    <div class="datum"><div class="tag">${d}</div><div class="mon">${MONATE[m-1]} ${j}</div></div>
+    <div><h3>${esc(t.titel)}</h3><div class="ort">${TAGE[dt.getDay()]}, ${esc(t.zeit)} Uhr · ${esc(t.ort)}</div></div>
+    ${t.hinweis ? `<span class="badge${rot ? " rot" : ""}">${esc(t.hinweis)}</span>` : ""}
+  </li>`;
+}
+
+function zeigeTermine(){
+  const heute = new Date(); heute.setHours(0,0,0,0);
+  const kommend = TERMINE
+    .filter(t => { const [j,m,d] = t.datum.split("-").map(Number); return new Date(j,m-1,d) >= heute; })
+    .sort((a,b) => a.datum.localeCompare(b.datum));
+  const leer = '<li class="leer">Derzeit keine öffentlichen Termine – schaut bald wieder vorbei!</li>';
+  document.getElementById("termine-liste").innerHTML = kommend.length ? kommend.map(terminHTML).join("") : leer;
+  document.getElementById("termine-kurz").innerHTML  = kommend.length ? kommend.slice(0,3).map(terminHTML).join("") : leer;
+}
+
+function setzeLinks(){
+  document.querySelectorAll("[data-link]").forEach(a => {
+    const url = LINKS[a.dataset.link];
+    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+    else { a.addEventListener("click", e => e.preventDefault()); a.title = "Link folgt"; }
+  });
+}
+
+function toggleMenu(btn){
+  const m = document.getElementById("menu");
+  const offen = m.classList.toggle("offen");
+  btn.setAttribute("aria-expanded", offen);
+}
+document.querySelectorAll(".menu a").forEach(a => a.addEventListener("click", () => {
+  document.getElementById("menu").classList.remove("offen");
+}));
+
+function galerie(richtung){
+  const g = document.getElementById("galerie");
+  g.scrollBy({ left: richtung * g.clientWidth * 0.8, behavior: "smooth" });
+}
+document.getElementById("galerie").addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") galerie(1);
+  if (e.key === "ArrowLeft") galerie(-1);
+});
+
+/* Anfrage: Auf der echten Website geht die Anfrage über Web3Forms per Mail raus.
+   In der Vorschau wird nichts gesendet. */
+document.getElementById("anfrage-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const form = e.target, meldung = document.getElementById("meldung");
+  meldung.style.display = "block";
+  const liveSeite = /zipfelfroesche\.at$|netlify\.app$/.test(location.hostname);
+  if (!liveSeite) {
+    meldung.textContent = "Vorschau: Im Entwurf wird noch nichts verschickt. Auf der fertigen Website geht die Anfrage per Mail an info@zipfelfroesche.at.";
+    return;
+  }
+  try {
+    const r = await fetch(form.action, { method: "POST", headers: { "Accept": "application/json" },
+      body: new FormData(form) });
+    const antwort = await r.json();
+    if (!r.ok || !antwort.success) throw new Error();
+    form.reset();
+    meldung.textContent = "Danke für eure Anfrage! Wir melden uns so schnell wie möglich.";
+  } catch {
+    meldung.textContent = "Das hat leider nicht geklappt. Bitte schreibt uns direkt an info@zipfelfroesche.at.";
+  }
+});
+
+document.getElementById("jahr").textContent = new Date().getFullYear();
+zeigeTermine();
+setzeLinks();
+</script>
+</body>
+</html>
