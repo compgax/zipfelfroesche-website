@@ -3,7 +3,7 @@
 # text: eine Zeile (kein Zeilenumbruch)
 name: [Name 1]
 instrument: [Instrument, z. B. Akkordeon]
-foto:
+foto:20240326_085508.jpg
 text: [Ein paar Sätze über die Person.]
 ---
 name: [Name 2]
