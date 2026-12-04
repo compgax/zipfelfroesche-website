@@ -1,22 +1,22 @@
 # MUSIKER – ein Block pro Person, Blöcke werden mit --- getrennt.
-# foto: Dateiname des Fotos im Ordner bilder/musiker (z. B. hans.jpg)
+# foto: Dateiname des Fotos im Ordner bilder/musiker (z. B. woisi.jpg)
 # text: eine Zeile (kein Zeilenumbruch)
-name: [Name 1]
-instrument: [Instrument, z. B. Akkordeon]
-foto:Georg.jpg
-text: [Ein paar Sätze über die Person.]
+name: Gerald "Woisi" Woisetschäger
+instrument: Harmonika, Keyboard & Gesang
+foto:woisi.jpg 
+text: Gerald, von allen nur Woisi genannt, ist der Chef der Zipfelfrösche und von Anfang an dabei. Auf der Bühne ist er aber schon viel länger zu Hause, denn in diversen Bands spielt er seit vielen Jahren. Als Konferencier führt er mit Schmäh durchs Programm. Im Brotberuf ist er ein ausgezeichneter Elektriker und bringt vor allem Küchengeräte wieder zum Laufen. Seine freie Zeit verbringt er irgendwo auf einem Berg oder mit Musik, und schlecht aufgelegt hat ihn noch niemand erlebt.
 ---
-name: [Name 2]
-instrument: [Instrument, z. B. Gitarre & Gesang]
-foto:
-text: [Ein paar Sätze über die Person.]
+name: Franz Klingenschmid
+instrument: Gitarre, Geige & Gesang
+foto: franz.jpg
+text: Franz ist der musikalische Leiter der Zipfelfrösche und von Anfang an dabei. Auf der Bühne steht er aber schon seit Jahrzehnten in diversen Bands. Er schreibt eigene Kompositionen und Texte und ist nebenbei unser Techniker. Früher war er Lokführer und steuerte seine Züge genauso präzise wie heute die Band. Als Perfektionist wird bei ihm so lange geprobt, bis jeder Ton pünktlich einfährt. Seine Freizeit gehört Haus, Garten und der Musik.
 ---
-name: [Name 3]
-instrument: [Instrument, z. B. Bariton]
-foto:
-text: [Ein paar Sätze über die Person.]
+name: Martin "Aicher" Lechner
+instrument: Klarinette, Saxophon & Gesang
+foto: martin.jpg
+text: Martin, von allen nur Aicher genannt, ist von Anfang an bei den Zipfelfröschen und steht seit mehr als 30 Jahren als fast Profi auf der Bühne. Dort ist er unser Showtiger, der auch die letzte Reihe in Schwung bringt. Wenn er nicht gerade Musik macht, ist er Landwirt. In seiner Freizeit ist er der Mann für alles im Aicher-Stüberl, das seine Frau betreibt, und Langeweile kennt er dort sicher nicht.
 ---
-name: [Name 4]
-instrument: [Instrument, z. B. Klarinette]
-foto:
-text: [Ein paar Sätze über die Person.]
+name: Georg Egger
+instrument: Trompete, Flügelhorn & Gesang
+foto: georg.jpg
+text: Georg ist seit Herbst 2026 bei den Zipfelfröschen und spielt schon seit mehr als 30 Jahren in verschiedenen Blasmusikensembles. Als Quereinsteiger im Oberkrainer-Fach sorgt er auf der Bühne für Show und kümmert sich um die Medienarbeit der Band. Beruflich ist er Elektrotechniker, und Elektronik ist bei ihm gleich auch ein Hobby. Seine freie Zeit verbringt er auf Skiern oder auf dem Rad.
