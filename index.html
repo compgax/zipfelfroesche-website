@@ -153,6 +153,10 @@
   .video-hinweis p{margin-top:10px;color:#cfe0c9}
   .video-hinweis a{color:#fff}
   .video iframe{width:100%;height:100%;border:0;border-radius:10px;background:#000}
+  .videos{align-items:start}
+  .vk-txt{padding:10px 4px 0}
+  .vk-txt h3{font-size:1.2rem;margin-bottom:.2em}
+  .vk-txt p{color:var(--grau);font-size:.95rem}
   .galerie img{flex:0 0 min(78%,340px);aspect-ratio:4/3;object-fit:cover;border-radius:10px;scroll-snap-align:start;min-width:0;cursor:zoom-in}
   #lightbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center}
   #lightbox[hidden]{display:none}
@@ -384,13 +388,16 @@ function ytId(u){
   return m ? m[1] : null;
 }
 function zeigeVideos(text){
-  const ids = zeilen(text).map(ytId).filter(Boolean);
-  if (!ids.length) return;
-  document.getElementById("video-liste").innerHTML = ids.map(id =>
-    `<div class="video" data-id="${id}"><div class="video-hinweis">
+  const eintraege = zeilen(text).map(z => {
+    const [link, titel, beschr] = z.split("|").map(x => x.trim());
+    return {id: ytId(link || ""), titel: titel || "", text: beschr || ""};
+  }).filter(v => v.id);
+  if (!eintraege.length) return;
+  document.getElementById("video-liste").innerHTML = eintraege.map(v =>
+    `<div class="vk"><div class="video" data-id="${v.id}"><div class="video-hinweis">
       <button type="button" class="btn video-start">▶ Video laden</button>
       <p>Beim Abspielen wird eine Verbindung zu YouTube (Google) aufgebaut. <a href="datenschutz.html#youtube">Mehr dazu</a></p>
-    </div></div>`
+    </div></div>${v.titel || v.text ? `<div class="vk-txt">${v.titel ? `<h3>${esc(v.titel)}</h3>` : ""}${v.text ? `<p>${esc(v.text)}</p>` : ""}</div>` : ""}</div>`
   ).join("");
 }
 
@@ -437,7 +444,7 @@ document.addEventListener("keydown", e => {
 /* ---- Texte und Links aus einstellungen.txt ---- */
 function zeigeEinstellungen(text){
   const e = werte(text);
-  ["tagline","intro1","intro2"].forEach(k => { if (e[k]) document.getElementById(k).textContent = e[k]; });
+  ["tagline","intro1","intro2"].forEach(k => { if (e[k]) { const el = document.getElementById(k); el.style.whiteSpace = "pre-line"; el.textContent = e[k].replace(/\\n/g, "\n"); } });
   document.querySelectorAll("[data-link]").forEach(a => {
     const url = e[a.dataset.link];
     if (url && /^https?:\/\//i.test(url)) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }

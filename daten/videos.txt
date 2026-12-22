@@ -2,3 +2,4 @@
 # Das neueste Video zuerst. Solange hier nichts steht, zeigt die Seite Platzhalter.
 # Beispiel:
 # https://www.youtube.com/watch?v=XXXXXXXXXXX
+https://youtu.be/Z76TMouEudY | Nette Geburtstagsfeier in Tulfes | Für kleinen Rahmen natürlich stromlos.
